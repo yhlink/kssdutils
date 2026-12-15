@@ -56,11 +56,20 @@ calculation (profiling).
 ```python
 import kssdutils
 
+shuf_file = "shuf_files/L3K10.shuf"
+
+# A single FASTA/FASTQ file, or a directory containing input files.
+genome_files = "sample.fasta"
+# genome_files = "genomes/"
+
+# Output directory for the generated sketch.
+output_sketch = "output_sketch"
+
 # FASTA: create a sketch.
-kssdutils.sketch(shuf_file=shuf_files/L3K10.shuf, genome_files=genome_files, output=output_sketch, abundance=False)
+kssdutils.sketch(shuf_file=shuf_file, genome_files=genome_files, output=output_sketch, abundance=False)
 
 # FASTQ: create an abundance-aware sketch for downstream metagenomic profiling.
-kssdutils.sketch(shuf_file=shuf_files/L3K10.shuf, genome_files=genome_files, output=output_sketch, abundance=True)
+kssdutils.sketch(shuf_file=shuf_file, genome_files=genome_files, output=output_sketch, abundance=True)
 ```
 
 Supported input suffixes are `.fa`, `.fasta`, `.fna`, `.fastq`, and `.fq`,
