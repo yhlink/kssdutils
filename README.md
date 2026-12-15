@@ -1,14 +1,13 @@
 # kssdutils
 
-`kssdutils` is a Python package for genome analysis, including genome sketching
-and distance calculation.
+`kssdutils` is a Python package for KSSDstrain client genome sketching.
 
 ## Installation
 
 ### Linux
 
 ```bash
-pip install kssdutils
+pip install kssdutils==1.2.0
 ```
 
 ### macOS
@@ -27,7 +26,7 @@ conda create --name kssdutils python=3.10
 conda activate kssdutils
 
 # Install kssdutils
-pip install kssdutils
+pip install kssdutils==1.2.0
 ```
 
 ### Windows
@@ -43,5 +42,26 @@ conda activate kssdutils
 conda install libpython m2w64-toolchain -c msys2
 
 # Install kssdutils
-pip install kssdutils
+pip install kssdutils==1.2.0
 ```
+
+## Usage
+
+Import `kssdutils` and provide a dimensionality-reduction level (`.shuf`)
+file, an input genome/read file, and an output sketch directory. Set
+`abundance=False` for FASTA assemblies. For FASTQ reads, set `abundance=True`
+to retain abundance information for downstream metagenomic species-abundance
+calculation (profiling).
+
+```python
+import kssdutils
+
+# FASTA: create a sketch.
+kssdutils.sketch(shuf_file=shuf_files/L3K10.shuf, genome_files=genome_files, output=output_sketch, abundance=False)
+
+# FASTQ: create an abundance-aware sketch for downstream metagenomic profiling.
+kssdutils.sketch(shuf_file=shuf_files/L3K10.shuf, genome_files=genome_files, output=output_sketch, abundance=True)
+```
+
+Supported input suffixes are `.fa`, `.fasta`, `.fna`, `.fastq`, and `.fq`,
+with optional `.gz` compression.

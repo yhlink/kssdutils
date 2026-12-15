@@ -1,7 +1,6 @@
 import os
 import time
 import kssdtool
-import argparse
 
 
 def allowedFile(filename):
